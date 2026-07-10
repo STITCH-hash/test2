@@ -1,0 +1,31 @@
+ modify_col_text_his =\
+" MODIFY COLUMN symbol VARCHAR(20) COMMENT '股票代码，如600519',\
+MODIFY COLUMN name VARCHAR(50) COMMENT '股票名称，如 贵州茅台',\
+MODIFY COLUMN timestamp BIGINT COMMENT '数据入库时间戳（毫秒级），系统自动生成，查询时忽略',\
+MODIFY COLUMN trade_date DATE COMMENT '交易日期，格式YYYY-MM-DD',\
+MODIFY COLUMN trade_time VARCHAR(20) COMMENT '交易时间，格式HH:MM:SS，用于日内分时查询',\
+MODIFY COLUMN `open` DECIMAL(10,3) COMMENT '开盘价，单位：元',\
+MODIFY COLUMN high DECIMAL(10,3) COMMENT '最高价，单位：元',\
+MODIFY COLUMN low DECIMAL(10,3) COMMENT '最低价，单位：元',\
+MODIFY COLUMN `close` DECIMAL(10,3) COMMENT '收盘价，单位：元，已复权',\
+MODIFY COLUMN volume BIGINT COMMENT '成交量，单位：股（1手=100股）',\
+MODIFY COLUMN amount DECIMAL(16,2) COMMENT '成交额，单位：元';"
+
+ modify_col_text_new = " MODIFY COLUMN symbol VARCHAR(20) COMMENT '股票代码，如600519',\
+MODIFY COLUMN region VARCHAR(10) COMMENT '市场区域：SH=上海，SZ=深圳，BJ=北京',\
+MODIFY COLUMN last_price DECIMAL(10,3) COMMENT '最新价（实时），单位：元',\
+MODIFY COLUMN prev_close DECIMAL(10,3) COMMENT '昨日收盘价，单位：元，用于计算涨跌幅',\
+MODIFY COLUMN `open` DECIMAL(10,3) COMMENT '今日开盘价，单位：元',\
+MODIFY COLUMN high DECIMAL(10,3) COMMENT '今日最高价，单位：元',\
+MODIFY COLUMN low DECIMAL(10,3) COMMENT '今日最低价，单位：元',\
+MODIFY COLUMN volume BIGINT COMMENT '今日成交量，单位：股（1手=100股）',\
+MODIFY COLUMN amount DECIMAL(16,2) COMMENT '今日成交额，单位：元',\
+MODIFY COLUMN timestamp BIGINT COMMENT '数据更新时间戳（毫秒级），用于判断数据新鲜度',\
+MODIFY COLUMN trade_date DATE COMMENT '交易日期，格式YYYY-MM-DD，一般为当天',\
+MODIFY COLUMN trade_time VARCHAR(20) COMMENT '交易时间，格式HH:MM:SS，用于盘中实时查询',\
+MODIFY COLUMN `ext.type` VARCHAR(20) COMMENT '扩展字段：数据类型标识，固定为stock',\
+MODIFY COLUMN `ext.name` VARCHAR(50) COMMENT '扩展字段：股票名称，同symbol对应',\
+MODIFY COLUMN `ext.change_pct` DECIMAL(6,2) COMMENT '扩展字段：涨跌幅，单位：%，计算公式：(最新价-昨收)/昨收*100',\
+MODIFY COLUMN `ext.change_amount` DECIMAL(10,3) COMMENT '扩展字段：涨跌额，单位：元，计算公式：最新价-昨收',\
+MODIFY COLUMN `ext.amplitude` DECIMAL(6,2) COMMENT '扩展字段：振幅，单位：%，计算公式：(最高价-最低价)/昨收*100',\
+MODIFY COLUMN `ext.turnover_rate` DECIMAL(6,2) COMMENT '扩展字段：换手率，单位：%，计算公式：成交量/流通股本*100';"

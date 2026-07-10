@@ -1,0 +1,3 @@
+class LoadDataError(Exception):
+    pass
+
